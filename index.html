@@ -1,0 +1,293 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Triton Vehicle Promo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172033;font:15px Arial,sans-serif}.wrap{max-width:1100px;margin:28px auto;padding:0 18px}.head{background:#13243b;color:white;padding:22px 26px;border-radius:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}.head h1{margin:0 0 6px;font-size:25px}.head p{margin:0;color:#cbd5e1}.share-box{background:#1e3554;border:1px solid #35527a;padding:10px 14px;border-radius:10px;font-size:13px;max-width:440px}.share-box .row{display:flex;align-items:center;gap:8px;margin-top:6px}.share-box code{background:#0f1d30;padding:5px 8px;border-radius:6px;color:#7dd3fc;font-size:12px;word-break:break-all;flex:1}.tabs{display:flex;gap:8px;margin:15px 0}.tab,button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer}.tab{background:#dce3ec;color:#243247}.tab.active,button{background:#1769d2;color:white}.btn-wa{background:#16a34a;color:white}.btn-copy{background:#0f766e;color:white}.btn-sm{padding:6px 10px;font-size:12px;border-radius:6px}.panel{background:white;border-radius:14px;padding:22px;box-shadow:0 5px 22px #18263a12}.hidden{display:none}label{display:block;font-weight:700;margin:14px 0 7px}input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:15px Arial}textarea{min-height:78px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{margin:12px 0;color:#475569}.post{white-space:pre-wrap;line-height:1.55;background:#f8fafc;border:1px solid #dce3ec;border-radius:10px;padding:18px;margin-top:15px;font-family:Arial,sans-serif;overflow-wrap:anywhere}.photo-wrap{margin:14px auto;max-width:760px;text-align:center}.photo{max-width:100%;max-height:460px;object-fit:contain;display:block;margin:0 auto;border-radius:10px;box-shadow:0 10px 26px rgba(19,36,59,0.16);filter:contrast(1.06) saturate(1.1) brightness(1.02)}.photo-badge{display:inline-block;margin-top:8px;font-size:12px;color:#0f766e;font-weight:700;background:#f0fdfa;border:1px solid #99f6e4;padding:4px 10px;border-radius:999px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px}.tile{border:1px solid #dce3ec;border-radius:10px;padding:8px;background:#fafbfc}.tile img{width:100%;height:150px;object-fit:contain}.tile .tile-actions{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}.tile .mini-btn{padding:5px 8px;font-size:11px;border-radius:6px;background:#e2e8f0;color:#1e293b;font-weight:700}.tile .mini-btn:hover{background:#cbd5e1}.small{font-size:12px;color:#64748b}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:650px){.fieldgrid{grid-template-columns:1fr}.wrap{margin:12px auto}}
+</style></head><body><div class="wrap"><div class="head"><div><h1>TRITON VEHICLE PROMO</h1><p>Vehicle WhatsApp post maker & reference photo remover</p></div><div class="share-box"><div><strong>Team / Share Link (Same Wi-Fi / Office):</strong></div><div class="row"><code id="lanLinkText">Loading share link...</code><button type="button" class="btn-copy btn-sm" onclick="copyShareLink()">Copy Link</button></div><div style="margin-top:5px;color:#cbd5e1;font-size:11px">Outside network ke liye <strong>SHARE_ONLINE.bat</strong> chalayein.</div></div></div><div class="tabs"><button class="tab active" onclick="showTab('maker',this)">WhatsApp Post Maker</button><button class="tab" onclick="showTab('remover',this)">Reference Photo Remover</button></div>
+<section id="maker" class="panel"><h2>WhatsApp Post Maker</h2><label>BeForward Vehicle Link</label><input id="vehicleUrl" placeholder="Paste vehicle listing URL here"><div class="actions"><button onclick="fetchVehicle()">Fetch Vehicle Details</button></div><div id="makerStatus" class="status"></div><div id="makerFields" class="hidden"><label>Vehicle Title</label><input id="title"><div class="fieldgrid"><div><label>Mileage</label><input id="mileage"></div><div><label>Engine Size</label><input id="engine"></div><div><label>Fuel</label><input id="fuel"></div><div><label>Drive</label><input id="drive"></div><div><label>Steering</label><input id="steering"></div><div><label>Seats</label><input id="seats"></div><div><label>Doors</label><input id="doors"></div><div><label>Trans</label><input id="trans"></div><div><label>Registration Year/month</label><input id="reg"></div><div><label>Manufacture Year/month</label><input id="mfg"></div></div><label>Features (separate with |)</label><textarea id="features"></textarea><label>Best Price CNF</label><input id="price" placeholder="USD 5,783 up to Dar es Salaam Port"><div class="actions"><button onclick="buildPost()">Generate Promotion Text</button><button onclick="copyPost()">Copy Text</button><button class="btn-wa" onclick="shareWhatsApp()">Share on WhatsApp</button></div><div id="photoBox" class="photo-wrap hidden"><img id="mainPhoto" class="photo" alt="Shiny HD vehicle photo"><span class="photo-badge">Shiny HD Enhanced</span></div><div id="post" class="post hidden"></div></div></section>
+<section id="remover" class="panel hidden"><h2>Reference Photo Remover</h2><label>BeForward Vehicle Link</label><input id="removeUrl" placeholder="Paste vehicle listing URL here"><div class="actions"><button onclick="loadGallery()">Load All Vehicle Photos</button></div><div id="removeStatus" class="status">Only large listing photos are kept; small website buttons/icons are filtered out.</div><div id="gallery" class="grid"></div><div class="actions"><button id="copyAllPhotosBtn" class="btn-copy hidden" onclick="copyAllPhotos()">Copy Photos</button><button id="downloadBtn" class="hidden" onclick="downloadClean()">Download All Clean Photos ZIP</button><button id="waGalleryBtn" class="btn-wa hidden" onclick="shareGalleryWhatsApp()">Share on WhatsApp</button></div><p class="small">A narrow 7% bottom strip is removed from every preview, ZIP photo, and WhatsApp promotion photo to preserve more of the vehicle image.</p></section></div>
+<script>
+let galleryUrls=[];
+let currentMainImageUrl='';
+
+(async function initShareInfo(){
+  try{
+    const r = await fetch('/api/share-info');
+    const d = await r.json();
+    const isPublic = location.hostname !== '127.0.0.1' && location.hostname !== 'localhost';
+    document.getElementById('lanLinkText').textContent = isPublic ? location.origin : (d.lan_url || location.origin);
+  }catch(_e){
+    document.getElementById('lanLinkText').textContent = location.origin;
+  }
+})();
+
+async function copyShareLink(){
+  const txt = document.getElementById('lanLinkText').textContent.trim();
+  try{
+    await navigator.clipboard.writeText(txt);
+    alert('Link copied: ' + txt);
+  }catch(_e){
+    alert('Link: ' + txt);
+  }
+}
+
+function showTab(id,btn){
+  document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+async function fetchVehicle(){
+  let s=document.getElementById('makerStatus');
+  const t0=performance.now();
+  s.textContent='Loading vehicle details fast...';
+  try{
+    let r=await fetch('/api/fetch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:document.getElementById('vehicleUrl').value})});
+    let d=await r.json();
+    if(!r.ok)throw Error(d.error);
+    ['title','mileage','engine','fuel','drive','steering','seats','doors','trans','reg','mfg','features','price'].forEach(k=>document.getElementById(k).value=d[k]||'');
+    document.getElementById('makerFields').classList.remove('hidden');
+    let box=document.getElementById('photoBox');
+    let p=document.getElementById('mainPhoto');
+    if(d.main_image){
+      currentMainImageUrl=d.main_image;
+      p.src='/api/image?hd=1&url='+encodeURIComponent(d.main_image);
+      box.classList.remove('hidden');
+    }else{
+      currentMainImageUrl='';
+      box.classList.add('hidden');
+    }
+    buildPost();
+    const sec=((performance.now()-t0)/1000).toFixed(1);
+    s.textContent=`Details & Shiny HD photo ready in ${sec}s.`;
+  }catch(e){s.textContent=e.message}
+}
+
+function buildPost(){
+  let v = id => document.getElementById(id).value.trim();
+  let specs = [
+    ['Mileage', v('mileage')],
+    ['Engine Size', v('engine')],
+    ['Fuel', v('fuel')],
+    ['Drive', v('drive')],
+    ['Steering', v('steering')],
+    ['Seats', v('seats')],
+    ['Doors', v('doors')],
+    ['Trans', v('trans')],
+    ['Registration Year/month', v('reg')],
+    ['Manufacture Year/month', v('mfg')]
+  ];
+
+  let rawFeatures = v('features')
+    .split('|')
+    .map(x => x.trim())
+    .filter(Boolean)
+    .join(' | ');
+
+  let lines = [
+    v('title').toUpperCase(),
+    '',
+    ...specs.filter(x => x[1]).map(x => '- ' + x[0] + ': ' + x[1])
+  ];
+
+  if (rawFeatures) {
+    lines.push('', 'Features: ' + rawFeatures);
+  }
+
+  if (v('price')) {
+    lines.push('', 'Best Price CNF: ' + v('price'));
+  }
+
+  let out = lines.join('\n');
+  document.getElementById('post').textContent = out;
+  document.getElementById('post').classList.remove('hidden');
+}
+
+async function shareWhatsApp(){
+  const post=document.getElementById('post');
+  if(!post.textContent.trim()) buildPost();
+  const text=post.textContent.trim();
+  const box=document.getElementById('photoBox');
+  const photo=document.getElementById('mainPhoto');
+  try{
+    if(box && !box.classList.contains('hidden') && photo && photo.src){
+      const hdUrl=currentMainImageUrl
+        ? ('/api/image?hd=1&url='+encodeURIComponent(currentMainImageUrl))
+        : photo.src;
+      const response=await fetch(hdUrl);
+      if(!response.ok) throw new Error('Vehicle photo load nahi ho saki.');
+      const blob=await response.blob();
+      const file=new File([blob],'vehicle-shiny-hd.jpg',{type:blob.type || 'image/jpeg'});
+      if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],text:text,title:'Vehicle Offer'});
+        return;
+      }
+    }
+  }catch(err){
+    if(err && err.name==='AbortError') return;
+  }
+  const waUrl='https://wa.me/?text='+encodeURIComponent(text);
+  window.open(waUrl,'_blank','noopener');
+  alert('Is browser mein photo ke saath direct sharing supported nahi hai. WhatsApp khul jayega; photo ko alag se attach kar dein. Mobile par Share menu se WhatsApp select karne par photo + text ek saath share ho sakta hai.');
+}
+
+async function shareGalleryWhatsApp(){
+  const srcUrl = document.getElementById('removeUrl').value.trim();
+  const shareText = srcUrl ? ('Clean Vehicle Photos:\n' + srcUrl) : 'Clean Vehicle Photos';
+  try{
+    if(galleryUrls.length && navigator.share && navigator.canShare){
+      const firstUrl = '/api/image?hd=1&url=' + encodeURIComponent(galleryUrls[0]);
+      const response = await fetch(firstUrl);
+      if(response.ok){
+        const blob = await response.blob();
+        const file = new File([blob], 'vehicle-clean-hd.jpg', {type: blob.type || 'image/jpeg'});
+        if(navigator.canShare({files:[file]})){
+          await navigator.share({files:[file], text: shareText, title: 'Clean Vehicle Photos'});
+          return;
+        }
+      }
+    }
+  }catch(err){
+    if(err && err.name==='AbortError') return;
+  }
+  const waUrl = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+  window.open(waUrl, '_blank', 'noopener');
+}
+
+async function copySinglePhoto(idx){
+  const s=document.getElementById('removeStatus');
+  if(!galleryUrls[idx]) return;
+  try{
+    if(!navigator.clipboard || typeof ClipboardItem === 'undefined'){
+      throw new Error('Is browser mein image clipboard copy supported nahi hai.');
+    }
+    s.textContent=`Copying photo ${idx+1}...`;
+    const res = await fetch('/api/image?fmt=png&url=' + encodeURIComponent(galleryUrls[idx]));
+    if(!res.ok) throw new Error('Photo fetch nahi ho saki.');
+    const blob = await res.blob();
+    await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+    s.textContent=`Photo ${idx+1} copied to clipboard! Ab Ctrl+V se kahin bhi paste karein.`;
+  }catch(e){
+    s.textContent=e.message;
+  }
+}
+
+async function copyAllPhotos(){
+  const s=document.getElementById('removeStatus');
+  if(!galleryUrls.length){
+    s.textContent='Pehle vehicle photos load karein.';
+    return;
+  }
+  if(!navigator.clipboard || typeof ClipboardItem === 'undefined'){
+    s.textContent='Is browser mein clipboard image copy supported nahi hai. Chrome ya Edge use karein.';
+    return;
+  }
+  try{
+    s.textContent=`Preparing all ${galleryUrls.length} clean photos for clipboard...`;
+    const blobs = await Promise.all(
+      galleryUrls.map(async (u) => {
+        const res = await fetch('/api/image?fmt=png&url=' + encodeURIComponent(u));
+        if(!res.ok) throw new Error('Kuch photos load nahi ho sakin.');
+        return await res.blob();
+      })
+    );
+    try{
+      const items = blobs.map(b => new ClipboardItem({'image/png': b}));
+      await navigator.clipboard.write(items);
+      s.textContent=`All ${blobs.length} clean photos copied to clipboard! Ab WhatsApp Web ya kahin bhi Ctrl+V se paste karein.`;
+      return;
+    }catch(_multiErr){
+      const bitmaps = await Promise.all(blobs.map(b => createImageBitmap(b)));
+      const cols = bitmaps.length === 1 ? 1 : (bitmaps.length <= 4 ? 2 : 3);
+      const cellW = 720;
+      const gap = 12;
+      const rows = Math.ceil(bitmaps.length / cols);
+      const rowHeights = [];
+      for(let r=0; r<rows; r++){
+        let maxH = 0;
+        for(let c=0; c<cols; c++){
+          const idx = r*cols + c;
+          if(idx < bitmaps.length){
+            const scaledH = Math.round(bitmaps[idx].height * (cellW / bitmaps[idx].width));
+            if(scaledH > maxH) maxH = scaledH;
+          }
+        }
+        rowHeights.push(maxH);
+      }
+      const totalW = cols * cellW + (cols + 1) * gap;
+      const totalH = rowHeights.reduce((a,b)=>a+b, 0) + (rows + 1) * gap;
+      const canvas = document.createElement('canvas');
+      canvas.width = totalW;
+      canvas.height = totalH;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, totalW, totalH);
+      let y = gap;
+      for(let r=0; r<rows; r++){
+        let x = gap;
+        for(let c=0; c<cols; c++){
+          const idx = r*cols + c;
+          if(idx < bitmaps.length){
+            const bmp = bitmaps[idx];
+            const h = Math.round(bmp.height * (cellW / bmp.width));
+            ctx.drawImage(bmp, x, y, cellW, h);
+          }
+          x += cellW + gap;
+        }
+        y += rowHeights[r] + gap;
+      }
+      const combinedBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      await navigator.clipboard.write([new ClipboardItem({'image/png': combinedBlob})]);
+      s.textContent=`All ${blobs.length} clean photos copied together! Ab WhatsApp Web ya kahin bhi Ctrl+V se paste karein (ya har photo ke neeche "Copy" button se individual photo copy karein).`;
+    }
+  }catch(e){
+    s.textContent='Copy Photos error: ' + e.message;
+  }
+}
+
+async function copyPost(){
+  let el=document.getElementById('post');
+  if(!el.textContent)buildPost();
+  try{
+    await navigator.clipboard.writeText(el.textContent);
+    alert('Promotion text copied!');
+  }catch(e){
+    alert('Text select karke copy karein.');
+  }
+}
+
+async function loadGallery(){
+  let s=document.getElementById('removeStatus'),g=document.getElementById('gallery');
+  const t0=performance.now();
+  s.textContent='Loading and cleaning gallery photos fast...';
+  g.innerHTML='';
+  document.getElementById('copyAllPhotosBtn').classList.add('hidden');
+  document.getElementById('downloadBtn').classList.add('hidden');
+  document.getElementById('waGalleryBtn').classList.add('hidden');
+  try{
+    let r=await fetch('/api/reference-preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:document.getElementById('removeUrl').value})});
+    let d=await r.json();
+    if(!r.ok)throw Error(d.error);
+    galleryUrls=d.photos.map(x=>x.source);
+    g.innerHTML=d.photos.map((x,i)=>`<div class="tile"><img src="${x.preview}" alt="Clean vehicle photo ${i+1}"><div class="tile-actions"><span class="small">Photo ${i+1}</span><button type="button" class="mini-btn" onclick="copySinglePhoto(${i})">Copy</button></div></div>`).join('');
+    const sec=((performance.now()-t0)/1000).toFixed(1);
+    s.textContent=`${d.count} clean vehicle photos loaded in ${sec}s. Preview already has the bottom strip removed.`;
+    document.getElementById('copyAllPhotosBtn').classList.remove('hidden');
+    document.getElementById('downloadBtn').classList.remove('hidden');
+    document.getElementById('waGalleryBtn').classList.remove('hidden');
+  }catch(e){s.textContent=e.message}
+}
+
+async function downloadClean(){
+  let s=document.getElementById('removeStatus');
+  s.textContent='Cropping every photo in parallel and preparing ZIP...';
+  try{
+    let r=await fetch('/api/reference-download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({urls:galleryUrls})});
+    if(!r.ok){let d=await r.json();throw Error(d.error)}
+    let blob=await r.blob(),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='vehicle_photos_reference_removed.zip';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    s.textContent='Clean photos ZIP download started.';
+  }catch(e){s.textContent=e.message}
+}
+</script></body></html>
